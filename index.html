@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nwankwo Patrick | Graphics Designer Portfolio</title>
+
+    <!-- PREMIUM MODERN UI STYLES -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background: #0d0d0f;
+            color: #e5e5e5;
+            scroll-behavior: smooth;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(20,20,25,0.7);
+            backdrop-filter: blur(20px);
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 300;
+        }
+
+        header {
+            padding: 140px 20px 90px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg,#ff512f,#dd2476,#1c1c24);
+            background-size: 300% 300%;
+            animation: gradientFlow 12s ease infinite;
+            z-index: -1;
+        }
+
+        @keyframes gradientFlow {
+            0% {background-position:0% 50%;}
+            50% {background-position:100% 50%;}
+            100% {background-position:0% 50%;}
+        }
+
+        .typing {
+            border-right: 3px solid #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            width: 0;
+            animation: typing 4s steps(40) forwards, blink .7s step-end infinite;
+            font-size: 28px;
+            margin-top: 10px;
+        }
+
+        @keyframes typing {from{width:0} to{width:100%}}
+        @keyframes blink {50%{border-color:transparent}}
+
+        .section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        h2 {font-size: 30px; margin-bottom: 20px;}
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255,255,255,0.1);
+            transition: 0.4s;
+        }
+
+        .card:hover {
+            transform: scale(1.03) rotateX(3deg) rotateY(-3deg);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill,minmax(260px,1fr));
+            gap: 25px;
+        }
+
+        .portfolio-grid img {
+            width: 100%;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .portfolio-grid img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+        }
+
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999999;
+        }
+
+        .cta-btn {
+            padding: 16px 35px;
+            background: #ff3e7f;
+            color: #fff;
+            border-radius: 40px;
+            font-size: 18px;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(255,50,120,0.4);
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {transform: scale(1.05);}
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 60px;
+            color: #aaa;
+        }
+    </style>
+
+    <script>
+        function openLightbox(src) {
+            const overlay = document.createElement('div');
+            overlay.classList.add('lightbox');
+            overlay.onclick = () => document.body.removeChild(overlay);
+
+            const img = document.createElement('img');
+            img.src = src;
+            img.style.maxWidth = '85%';
+            img.style.maxHeight = '85%';
+            img.style.borderRadius = '18px';
+            img.style.boxShadow = '0 0 40px rgba(255,255,255,0.4)';
+
+            overlay.appendChild(img);
+            document.body.appendChild(overlay);
+        }
+    </script>
+</head>
+
+<body>
+
+    <nav>
+        <h3>Patrick • Graphics Designer</h3>
+        <div>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>Nwankwo Patrick</h1>
+        <div class="typing">Creative Graphics Designer & Visual Storyteller</div>
+    </header>
+
+    <div class="section" id="about">
+        <h2>About Me</h2>
+        <div class="card">
+            <p>I am a passionate and creative graphics designer who transforms ideas into visuals that attract attention...</p>
+        </div>
+
+        <h2 id="skills">Skills</h2>
+        <div class="card">
+            <ul>
+                <li>Premium Flyer Design</li>
+                <li>Brand Identity & Layouts</li>
+                <li>Social Media Graphics</li>
+                <li>Event Posters</li>
+                <li>Creative Art Direction</li>
+            </ul>
+        </div>
+
+        <h2 id="portfolio">Portfolio</h2>
+        <div class="card">
+            <div class="portfolio-grid">
+                <img src="design1.jpg" onclick="openLightbox(this.src)">
+                <img src="design2.jpg" onclick="openLightbox(this.src)">
+                <img src="design3.jpg" onclick="openLightbox(this.src)">
+                <img src="design4.jpg" onclick="openLightbox(this.src)">
+            </div>
+        </div>
+
+        <h2 id="contact">Contact</h2>
+        <div class="card">
+            <p>Email: your-email@example.com</p>
+            <p>Phone: +234 000 0000 000</p>
+            <a class="cta-btn" href="https://wa.me/234000000000">Message Me on WhatsApp</a>
+        </div>
+    </div>
+
+    <footer>
+        © 2025 Nwankwo Patrick — Premium Graphics Designer Portfolio
+    </footer>
+
+</body>
+</html>
